@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import Hero from "@/components/Hero";
+import CountdownTimer from "@/components/CountdownTimer";
 import InvitationCard from "@/components/InvitationCard";
 import LoveStory from "@/components/LoveStory";
 import Venue from "@/components/Venue";
@@ -19,6 +20,8 @@ import {
   LanguageProvider,
   LanguageToggleButton,
 } from "@/components/LanguageContext";
+
+const WEDDING_DATE = "2026-12-07T09:00:00+06:30";
 
 function WeddingContent() {
   const [isOpen, setIsOpen] = useState(false);
@@ -82,6 +85,15 @@ function WeddingContent() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
           >
+            {/* Hero နဲ့ InvitationCard ကြား Countdown Timer Section (Orchid Theme) */}
+            <section className="relative flex flex-col items-center justify-center border-y border-[#9B72AA]/20 bg-[#F5EEF8]/70 px-5 py-12 text-center sm:py-16">
+              <p className="font-serif text-[10px] font-semibold uppercase tracking-[0.3em] text-[#6A4C7C] sm:text-xs">
+                Counting Down to Our Forever
+              </p>
+              <div className="mx-auto mb-6 mt-2.5 h-[1px] w-14 bg-[#9B72AA]/45" />
+              <CountdownTimer date={WEDDING_DATE} />
+            </section>
+
             <InvitationCard />
             <LoveStory />
             <Venue />

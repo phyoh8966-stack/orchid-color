@@ -3,9 +3,6 @@
 import { useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, Heart } from "lucide-react";
-import CountdownTimer from "@/components/CountdownTimer";
-
-const weddingDate = "2026-12-07T09:00:00+06:30"; // Dec 7, 2026 9:00 AM (Myanmar Time)
 
 interface HeroProps {
   onOpenInvitation?: () => void;
@@ -105,7 +102,7 @@ export default function Hero({
         </div>
       )}
 
-      {/* English Only Hero Content */}
+      {/* English Only Hero Content (Countdown Timer ဖြုတ်ထားသည်) */}
       <AnimatePresence>
         {showContent && (
           <motion.div
@@ -130,7 +127,7 @@ export default function Hero({
               initial={{ opacity: 0, scale: 0.85 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 1.1, delay: 0.7, ease: [0.16, 1, 0.3, 1] }}
-              className="my-4 flex items-center justify-center gap-2 sm:my-6"
+              className="my-5 flex items-center justify-center gap-2 sm:my-7"
             >
               <span className="font-display text-7xl font-light italic leading-none text-[#6A4C7C] drop-shadow-[0_6px_18px_rgba(155,114,170,0.28)] sm:text-8xl md:text-9xl">
                 S
@@ -158,7 +155,7 @@ export default function Hero({
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 1.8, ease: "easeOut" }}
-              className="mt-5 flex flex-col items-center sm:mt-6"
+              className="mt-6 flex flex-col items-center sm:mt-7"
             >
               <div className="mb-3 flex items-center justify-center gap-3">
                 <span className="h-[1px] w-10 bg-[#9B72AA]/55" />
@@ -174,26 +171,16 @@ export default function Hero({
                 Request the pleasure of your company as we begin our forever
               </p>
             </motion.div>
-
-            {/* 5. Countdown Timer */}
-            <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 2.3, ease: "easeOut" }}
-              className="mt-6 sm:mt-8"
-            >
-              <CountdownTimer date={weddingDate} />
-            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
 
-      {/* Scroll Indicator (အောက်သို့ scroll လုပ်ရမည့်ပုံစံ animation) */}
+      {/* Scroll Indicator */}
       {showContent && (
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 2.8 }}
+          transition={{ duration: 0.8, delay: 2.3 }}
           onClick={(e) => {
             e.stopPropagation();
             document.getElementById("main-content")?.scrollIntoView({
@@ -206,7 +193,6 @@ export default function Hero({
             Scroll
           </span>
 
-          {/* Mouse Wheel Animation */}
           <div className="flex h-7 w-4 items-start justify-center rounded-full border border-[#9B72AA]/80 bg-[#FBF8FC]/50 p-1">
             <motion.span
               animate={{ y: [0, 8, 0], opacity: [1, 0.3, 1] }}
