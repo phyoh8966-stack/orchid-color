@@ -29,14 +29,14 @@ export default function InvitationCard() {
       >
         {/* ================= MOBILE BACKGROUND (3:4 -> နည်းနည်းပိုရှည်အောင် min-h ပေးထား) ================= */}
         <img
-          src="/invitation-card-mobile.png"
+          src="/invitation-card-mobile.jpg"
           alt="Orchid Wedding Invitation Card"
           className="absolute inset-0 h-full w-full select-none object-cover md:hidden"
         />
 
         {/* ================= DESKTOP BACKGROUND (16:9) ================= */}
         <img
-          src="/invitation-card-desktop.png"
+          src="/invitation-card-desktop.jpg"
           alt="Orchid Wedding Invitation Card"
           className="hidden h-auto w-full select-none object-cover md:block"
         />
