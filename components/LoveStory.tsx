@@ -1,8 +1,7 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useScroll, useTransform, MotionValue } from "framer-motion";
-import { Heart, Sparkles } from "lucide-react";
+import { motion } from "framer-motion";
+import { Flower2, Sparkles } from "lucide-react";
 import { useLanguage } from "./LanguageContext";
 
 const milestones = [
@@ -52,134 +51,130 @@ const milestones = [
   },
 ];
 
-type Milestone = (typeof milestones)[number];
-
-function StickyStorySlide({
-  item,
-  index,
-  total,
-  scrollYProgress,
-  lang,
-}: {
-  item: Milestone;
-  index: number;
-  total: number;
-  scrollYProgress: MotionValue<number>;
-  lang: "mm" | "en";
-}) {
-  const step = 1 / total;
-  const start = index * step;
-  const end = start + step;
-  const fade = step * 0.2;
-
-  const opacity = useTransform(
-    scrollYProgress,
-    index === 0
-      ? [0, end - fade, end]
-      : index === total - 1
-      ? [start, start + fade, 1]
-      : [start, start + fade, end - fade, end],
-    index === 0 ? [1, 1, 0] : index === total - 1 ? [0, 1, 1] : [0, 1, 1, 0]
-  );
-
-  const y = useTransform(
-    scrollYProgress,
-    index === 0
-      ? [0, end - fade, end]
-      : index === total - 1
-      ? [start, start + fade, 1]
-      : [start, start + fade, end - fade, end],
-    index === 0 ? [0, 0, -24] : index === total - 1 ? [24, 0, 0] : [24, 0, 0, -24]
-  );
-
-  return (
-    <motion.div
-      style={{ opacity, y }}
-      className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-5"
-    >
-      {/* ပုံကိုပဲ ဇာဘောင်ထဲ ထည့်ထားတဲ့ အပိုင်း (Honey Natural Shadow) */}
-      <div className="relative h-[235px] w-[235px] shrink-0 sm:h-[295px] sm:w-[295px]">
-        <div className="absolute inset-[19%] overflow-hidden bg-[#F3ECE1] shadow-inner">
-          <img
-            src={item.image}
-            alt={lang === "mm" ? item.titleMm : item.titleEn}
-            className="h-full w-full object-cover"
-          />
-        </div>
-
-        <img
-          src="/lace-frame.png"
-          alt="Lace photo frame"
-          className="pointer-events-none absolute inset-0 h-full w-full select-none object-contain drop-shadow-[0_14px_26px_rgba(140,98,57,0.22)]"
-        />
-      </div>
-
-      {/* စာသား (Honey Natural Typography) */}
-      <div className="mt-4 w-full max-w-[360px] text-center sm:mt-5 sm:max-w-[440px]">
-        <p className="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#8C6239] sm:text-[11px]">
-          <span className="h-[1px] w-5 bg-[#C89B54]/70 sm:w-7" />
-          <span>{lang === "mm" ? item.dateMm : item.dateEn}</span>
-          <span className="h-[1px] w-5 bg-[#C89B54]/70 sm:w-7" />
-        </p>
-
-        <h3 className="font-display mt-2.5 text-[19px] font-bold leading-snug tracking-wide text-[#3E3228] sm:text-[25px]">
-          {lang === "mm" ? item.titleMm : item.titleEn}
-        </h3>
-
-        <p className="mx-auto mt-2 max-w-[330px] text-[12px] leading-[1.85] text-[#5A493A] sm:max-w-[400px] sm:text-[13.5px]">
-          {lang === "mm" ? item.descMm : item.descEn}
-        </p>
-      </div>
-    </motion.div>
-  );
-}
-
 export default function LoveStory() {
   const { lang } = useLanguage();
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start start", "end end"],
-  });
 
   return (
     <section
       id="love-story"
-      ref={containerRef}
-      style={{ height: `${milestones.length * 100}vh` }}
-      className="relative w-full bg-[#FAF6EF]"
+      className="relative w-full overflow-hidden bg-gradient-to-b from-[#FBF8FC] via-[#F5EEF8] to-[#EFE5F5] px-4 py-16 sm:px-6 sm:py-24"
     >
-      {/* Honey Natural Sticky Container */}
-      <div className="sticky top-0 flex h-[100dvh] w-full flex-col items-center justify-center overflow-hidden bg-gradient-to-b from-[#FAF6EF] via-[#F3ECE1] to-[#ECE2D0]">
+      {/* Subtle Orchid Glow */}
+      <div className="pointer-events-none absolute left-1/2 top-0 h-72 w-72 -translate-x-1/2 rounded-full bg-[#9B72AA]/10 blur-3xl" />
+
+      <div className="relative mx-auto max-w-5xl">
         {/* Section Heading */}
-        <div className="absolute top-6 z-20 px-4 text-center sm:top-8">
-          <p className="inline-flex items-center gap-1.5 text-[9.5px] font-semibold uppercase tracking-[0.28em] text-[#8C6239]">
-            <Sparkles className="h-3 w-3 text-[#C89B54]" />
-            <span>OUR JOURNEY OF LOVE</span>
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.7 }}
+          className="mb-14 text-center sm:mb-20"
+        >
+          <p className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.28em] text-[#6A4C7C]">
+            <Sparkles className="h-3 w-3 text-[#9B72AA]" />
+            <span>
+              {lang === "mm" ? "ကျွန်တော်တို့၏ အချစ်ခရီး" : "OUR JOURNEY OF LOVE"}
+            </span>
           </p>
-          <h2 className="font-display mt-1 text-2xl font-light tracking-wide text-[#3E3228] sm:text-4xl">
+          <h2 className="font-display mt-2 text-3xl font-light tracking-wide text-[#3A2B42] sm:text-5xl">
             Our Love Story
           </h2>
-          <div className="mx-auto mt-1.5 flex items-center justify-center gap-2.5">
-            <span className="h-[1px] w-8 bg-[#C89B54]/60" />
-            <Heart className="h-2.5 w-2.5 fill-[#C89B54] text-[#C89B54]" />
-            <span className="h-[1px] w-8 bg-[#C89B54]/60" />
+          <div className="mx-auto mt-3 flex items-center justify-center gap-3">
+            <span className="h-[1px] w-10 bg-[#9B72AA]/50" />
+            <Flower2 className="h-4 w-4 text-[#9B72AA]" />
+            <span className="h-[1px] w-10 bg-[#9B72AA]/50" />
           </div>
-        </div>
+        </motion.div>
 
-        {/* Sticky Scroll Slides */}
-        <div className="relative z-10 h-full w-full max-w-lg pt-20 sm:pt-24">
-          {milestones.map((item, index) => (
-            <StickyStorySlide
-              key={item.titleEn}
-              item={item}
-              index={index}
-              total={milestones.length}
-              scrollYProgress={scrollYProgress}
-              lang={lang}
-            />
-          ))}
+        {/* Blooming Vine Timeline */}
+        <div className="relative">
+          {/* Vertical Vine Line */}
+          <div className="absolute bottom-2 left-[20px] top-2 w-[1.5px] bg-gradient-to-b from-transparent via-[#9B72AA]/60 to-transparent md:left-1/2 md:-translate-x-1/2" />
+
+          <div className="space-y-12 md:space-y-16">
+            {milestones.map((item, idx) => {
+              const isEven = idx % 2 === 0;
+
+              return (
+                <div
+                  key={item.titleEn}
+                  className="relative grid grid-cols-1 items-center md:grid-cols-2 md:gap-12"
+                >
+                  {/* Orchid Node on the Vine */}
+                  <motion.div
+                    initial={{ scale: 0, opacity: 0 }}
+                    whileInView={{ scale: 1, opacity: 1 }}
+                    viewport={{ once: true, amount: 0.4 }}
+                    transition={{ duration: 0.45, delay: 0.1 }}
+                    className="absolute left-[20px] top-6 z-10 flex h-9 w-9 -translate-x-1/2 items-center justify-center rounded-full border border-[#9B72AA]/55 bg-[#FBF8FC] shadow-[0_0_0_6px_rgba(245,238,248,0.95)] md:left-1/2 md:top-1/2 md:-translate-y-1/2"
+                  >
+                    <Flower2 className="h-4 w-4 text-[#6A4C7C]" />
+                  </motion.div>
+
+                  {/* Image Side */}
+                  <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.25 }}
+                    transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+                    className={`pl-12 md:pl-0 ${
+                      isEven ? "md:order-1 md:pr-8" : "md:order-2 md:pl-8"
+                    }`}
+                  >
+                    <div className="overflow-hidden rounded-bl-xl rounded-br-[36px] rounded-tl-[36px] rounded-tr-xl border border-[#9B72AA]/30 bg-white p-2 shadow-[0_14px_34px_rgba(106,76,124,0.12)]">
+                      <div className="aspect-[4/3] w-full overflow-hidden rounded-bl-lg rounded-br-[28px] rounded-tl-[28px] rounded-tr-lg bg-[#F5EEF8]">
+                        <img
+                          src={item.image}
+                          alt={lang === "mm" ? item.titleMm : item.titleEn}
+                          className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
+                        />
+                      </div>
+                    </div>
+                  </motion.div>
+
+                  {/* Text Side (ပန်းပွင့်ပွင့်ဖတ်ပုံစံ ဘောက်စ်) */}
+                  <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.25 }}
+                    transition={{
+                      duration: 0.7,
+                      delay: 0.08,
+                      ease: [0.16, 1, 0.3, 1],
+                    }}
+                    className={`mt-4 pl-12 text-left md:mt-0 md:pl-0 ${
+                      isEven
+                        ? "md:order-2 md:pl-8 md:text-left"
+                        : "md:order-1 md:pr-8 md:text-right"
+                    }`}
+                  >
+                    <div className="relative overflow-hidden rounded-bl-lg rounded-br-[44px] rounded-tl-[44px] rounded-tr-lg border border-[#9B72AA]/35 bg-white/90 p-6 shadow-[0_12px_32px_rgba(106,76,124,0.1)] backdrop-blur-sm sm:p-7">
+                      {/* အပေါ်ညာထောင့် ပန်းပွင့်အလှ */}
+                      <Flower2 className="pointer-events-none absolute -right-2 -top-2 h-14 w-14 rotate-12 text-[#9B72AA]/15" />
+                      {/* အောက်ဘယ်ထောင့် ပန်းပွင့်အလှ */}
+                      <Flower2 className="pointer-events-none absolute -bottom-3 -left-3 h-12 w-12 -rotate-12 text-[#6A4C7C]/10" />
+
+                      <div className="relative z-10">
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#9B72AA]/25 bg-[#F5EEF8] px-3.5 py-1 text-[10px] font-semibold uppercase tracking-[0.15em] text-[#6A4C7C]">
+                          <Flower2 className="h-3 w-3 text-[#9B72AA]" />
+                          <span>{lang === "mm" ? item.dateMm : item.dateEn}</span>
+                        </span>
+
+                        <h3 className="font-display mt-3 text-[19px] font-bold leading-snug tracking-wide text-[#3A2B42] sm:text-[23px]">
+                          {lang === "mm" ? item.titleMm : item.titleEn}
+                        </h3>
+
+                        <p className="mt-2 text-[12px] leading-[1.85] text-[#6E5A7A] sm:text-[13.5px]">
+                          {lang === "mm" ? item.descMm : item.descEn}
+                        </p>
+                      </div>
+                    </div>
+                  </motion.div>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

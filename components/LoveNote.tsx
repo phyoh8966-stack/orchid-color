@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Heart } from "lucide-react";
+import { Flower2 } from "lucide-react";
 import { useLanguage } from "./LanguageContext";
 
 export default function LoveNote() {
@@ -10,64 +10,68 @@ export default function LoveNote() {
   return (
     <section
       id="love-note"
-      className="relative flex w-full items-center justify-center overflow-hidden bg-[#FAF6EF] px-4 py-20 sm:px-8 sm:py-28"
+      className="relative flex w-full items-center justify-center overflow-hidden bg-[#FBF8FC] px-4 py-16 sm:px-6 sm:py-24"
     >
-      <div className="relative z-10 mx-auto w-full max-w-md">
-        {/* Wedding Letter Keepsake Card with love-note-bg.jpg */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          style={{
-            backgroundImage: "url('/love-note-bg.jpg')",
-          }}
-          className="relative aspect-[3/4] w-full overflow-hidden rounded-sm border border-[#C89B54]/35 bg-[#FFFDF9] bg-cover bg-center shadow-[0_22px_55px_rgba(140,98,57,0.12)]"
-        >
-          <div className="absolute inset-0 flex flex-col justify-between px-8 py-12 text-center sm:px-12 sm:py-14">
-            {/* Top Heading */}
-            <div className="mt-4 sm:mt-6">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-[#8C6239]">
-                {lang === "mm" ? "မေတ္တာဖြင့် ကျေးဇူးတင်လွှာ" : "A Note of Gratitude"}
-              </p>
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+        className="relative mx-auto w-full max-w-[400px] overflow-hidden rounded-3xl shadow-[0_22px_55px_rgba(106,76,124,0.18)] sm:max-w-[440px]"
+      >
+        {/* Background Image (Glass Card ပါပြီးသားပုံ) */}
+        <img
+          src="/lovenote-bg.jpg"
+          alt="Lavender Floral Glass Card"
+          className="block h-auto w-full select-none object-cover"
+        />
 
-              <h2 className="font-display mt-2 text-2xl font-light italic tracking-wide text-[#3E3228] sm:text-3xl">
-                {lang === "mm" ? "ကျေးဇူးအထူးတင်ရှိပါသည်" : "Thank You"}
-              </h2>
+        {/* Glass Card အလယ်အကွက်အတိအကျထဲ စာသားထည့်ထားသည့်အလွှာ */}
+        <div className="absolute inset-0 flex flex-col items-center justify-center px-[18%] pb-[22%] pt-[20%] text-center">
+          <Flower2 className="mb-3 h-5 w-5 text-[#6A4C7C]" />
 
-              <div className="mx-auto mt-3 flex items-center justify-center gap-3">
-                <span className="h-[1px] w-10 bg-[#C89B54]/50" />
-                <Heart className="h-3 w-3 fill-[#C89B54]/80 text-[#C89B54]" />
-                <span className="h-[1px] w-10 bg-[#C89B54]/50" />
-              </div>
-            </div>
+          <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-[#6A4C7C]">
+            {lang === "mm" ? "မင်္ဂလာအမှတ်တရစကား" : "A Note of Love"}
+          </p>
 
-            {/* Body Message */}
-            <div className="my-auto max-w-[290px] self-center">
-              <p className="text-xs leading-[1.95] text-[#5A493A] sm:text-sm sm:leading-[2]">
-                {lang === "mm"
-                  ? "ကျွန်ုပ်တို့နှစ်ဦး၏ ဘဝခရီးသစ်ကို စတင်မည့် ဤအမှတ်တရနေ့ရက်လေးတွင် မေတ္တာအပြည့်ဖြင့် ကြွရောက်ချီးမြှင့် ဆုတောင်းမေတ္တာပို့သပေးကြပါသော နှစ်ဖက်မိဘဆွေမျိုး မိတ်သင်္ဂဟအပေါင်းတို့အား လှိုက်လှဲစွာ ကျေးဇူးအထူးတင်ရှိအပ်ပါသည်။"
-                  : "As we begin our new chapter together, your presence, warm wishes, and blessings mean the world to us. Thank you for celebrating our love and making this day truly unforgettable."}
-              </p>
-            </div>
+          <h2 className="font-display mt-2 text-2xl font-light italic tracking-wide text-[#3A2B42] sm:text-3xl">
+            Love Note
+          </h2>
 
-            {/* Bottom Signature */}
-            <div className="mb-3 border-t border-[#C89B54]/30 pt-4 sm:mb-4">
-              <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#8C6239]">
-                {lang === "mm" ? "ထာဝရ မေတ္တာဖြင့်" : "With Endless Love,"}
-              </p>
-              <p className="font-display mt-1.5 text-lg font-medium italic tracking-wide text-[#3E3228] sm:text-xl">
-                {lang === "mm"
-                  ? "ရှင်းသန့် နှင့် အေးမြတ်"
-                  : "Shin Thant & Aye Myat"}
-              </p>
-              <p className="mt-1 text-[10px] tracking-[0.22em] text-[#8C6239]/80">
-                07 . 12 . 2026
-              </p>
-            </div>
+          <div className="my-4 flex items-center justify-center gap-2.5">
+            <span className="h-[1px] w-8 bg-[#6A4C7C]/45" />
+            <span className="h-1.5 w-1.5 rounded-full bg-[#9B72AA]" />
+            <span className="h-[1px] w-8 bg-[#6A4C7C]/45" />
           </div>
-        </motion.div>
-      </div>
+
+          {lang === "mm" ? (
+            <div className="space-y-3 text-[#3A2B42]">
+              <p className="text-[12.5px] leading-[1.9] text-[#3A2B42] sm:text-[13.5px]">
+                “လူ့ဘဝခရီးလမ်းမှာ အချစ်ဆုံးလူနဲ့ လက်တွဲခွင့်ရတာ အလှပဆုံး
+                ကောင်းချီးမင်္ဂလာပါပဲ။ ကျွန်ုပ်တို့နှစ်ဦး၏ မင်္ဂလာနေ့ရက်မြတ်မှာ
+                ပါဝင်ချီးမြှင့်ပေးကြတဲ့ တစ်ဦးချင်းစီတိုင်းကို
+                နှလုံးသားထဲက ကျေးဇူးအထူးတင်ရှိပါသည်။”
+              </p>
+
+              <p className="pt-2 font-serif text-sm font-semibold tracking-wide text-[#6A4C7C]">
+                — ရှင်းသန့် &amp; အေးမြတ် —
+              </p>
+            </div>
+          ) : (
+            <div className="space-y-3 text-[#3A2B42]">
+              <p className="font-serif text-[13px] italic leading-[1.85] text-[#3A2B42] sm:text-[14.5px]">
+                “In all the world, there is no heart for me like yours. Thank
+                you for sharing in our joy and blessing the beginning of our
+                forever together.”
+              </p>
+
+              <p className="pt-2 font-serif text-sm font-semibold tracking-wide text-[#6A4C7C]">
+                — Shin Thant &amp; Aye Myat —
+              </p>
+            </div>
+          )}
+        </div>
+      </motion.div>
     </section>
   );
 }

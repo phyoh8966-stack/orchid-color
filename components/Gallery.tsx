@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   ChevronLeft,
   ChevronRight,
-  Heart,
+  Flower2,
   Sparkles,
   X,
   ZoomIn,
@@ -15,8 +15,8 @@ import { useLanguage } from "./LanguageContext";
 const photos = [
   {
     src: "/gallery-1.jpg",
-    titleMm: "ပျားရည်ရောင် အစပြုခြင်း",
-    titleEn: "A Golden Beginning",
+    titleMm: "သစ်ခွပန်းလို လှပသော အစပြုခြင်း",
+    titleEn: "A Graceful Beginning",
     captionMm: "ဘဝခရီးလမ်းရဲ့ အနွေးထွေးဆုံး အစပြုရာ နေ့ရက်လေး",
     captionEn: "The warmest start to our forever journey",
   },
@@ -44,9 +44,9 @@ const photos = [
   {
     src: "/gallery-5.jpg",
     titleMm: "နေဝင်ချိန် အမှတ်တရ",
-    titleEn: "Sunlit Memories",
+    titleEn: "Softly Lit Memories",
     captionMm: "နေရောင်ခြည်လို နွေးထွေးပြီး တောက်ပနေတဲ့ အချစ်",
-    captionEn: "Every memory with you glows softly like golden hour",
+    captionEn: "Every memory with you glows with gentle grace",
   },
   {
     src: "/gallery-6.jpg",
@@ -170,7 +170,6 @@ export default function Gallery() {
     return () => window.removeEventListener("keydown", handleKey);
   }, [selectedIndex, page]);
 
-  // အပြင်မှာ စာအုပ်လှန်သလိုမျိုး Animation (spine မဏ္ဍိုင်ထားပြီး လှန်)
   const coverVariants = {
     enter: (dir: number) => ({
       opacity: 0,
@@ -192,8 +191,11 @@ export default function Gallery() {
   return (
     <section
       id="gallery"
-      className="relative overflow-hidden bg-[#FAF6EF] px-3 py-20 sm:px-6 sm:py-28"
+      className="relative overflow-hidden bg-gradient-to-b from-[#FBF8FC] via-[#F5EEF8] to-[#EFE5F5] px-3 py-20 sm:px-6 sm:py-28"
     >
+      {/* Subtle Orchid Background Glow */}
+      <div className="pointer-events-none absolute left-1/2 top-1/2 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#9B72AA]/10 blur-3xl" />
+
       <div className="relative z-10 mx-auto max-w-4xl">
         {/* Section Heading */}
         <motion.div
@@ -203,22 +205,22 @@ export default function Gallery() {
           transition={{ duration: 0.7 }}
           className="mb-10 text-center sm:mb-14"
         >
-          <p className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.28em] text-[#8C6239]">
-            <Sparkles className="h-3.5 w-3.5 text-[#C89B54]" />
+          <p className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.28em] text-[#6A4C7C]">
+            <Sparkles className="h-3.5 w-3.5 text-[#9B72AA]" />
             <span>PRE-WEDDING PHOTO BOOK</span>
           </p>
-          <h2 className="font-display mt-2.5 text-3xl font-light tracking-wide text-[#3E3228] sm:text-5xl">
+          <h2 className="font-display mt-3 text-3xl font-light leading-[1.45] tracking-wide text-[#3A2B42] sm:text-5xl sm:leading-[1.4]">
             {lang === "mm" ? "မင်္ဂလာအကြို အမှတ်တရ စာအုပ်" : "Our Photo Album"}
           </h2>
-          <p className="mt-2 text-xs tracking-wide text-[#8C6239]/80 sm:text-sm">
+          <p className="mt-4 text-xs tracking-wide text-[#6E5A7A] sm:mt-5 sm:text-sm">
             {lang === "mm"
               ? "ဘေးတိုက်ပွတ်၍ စာအုပ်ဖွင့်/လှန်ကြည့်နိုင်ပါသည်"
               : "Swipe to open and flip through the album"}
           </p>
-          <div className="mx-auto mt-4 flex items-center justify-center gap-3">
-            <span className="h-[1px] w-12 bg-[#C89B54]/50" />
-            <span className="text-[10px] text-[#C89B54]">◆</span>
-            <span className="h-[1px] w-12 bg-[#C89B54]/50" />
+          <div className="mx-auto mt-5 flex items-center justify-center gap-3">
+            <span className="h-[1px] w-12 bg-[#9B72AA]/50" />
+            <Flower2 className="h-3.5 w-3.5 text-[#9B72AA]" />
+            <span className="h-[1px] w-12 bg-[#9B72AA]/50" />
           </div>
         </motion.div>
 
@@ -231,7 +233,7 @@ export default function Gallery() {
         >
           <AnimatePresence mode="wait" custom={direction}>
             {isFrontCover ? (
-              /* ================= အရှေ့ဖုံး ပိတ်ထားသည့်ပုံစံ (Front Cover) ================= */
+              /* ================= အရှေ့ဖုံး ပိတ်ထားသည့်ပုံစံ (Orchid Front Cover) ================= */
               <motion.div
                 key="front-cover"
                 custom={direction}
@@ -241,41 +243,41 @@ export default function Gallery() {
                 exit="exit"
                 transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
                 onClick={goNext}
-                className="mx-auto aspect-[3/4] w-full max-w-[300px] cursor-pointer rounded-r-2xl rounded-l-md border border-[#C89B54]/60 bg-gradient-to-br from-[#F3ECE1] via-[#E8DEC9] to-[#D9C9AE] p-5 shadow-[12px_20px_45px_rgba(62,50,40,0.22),-4px_0_12px_rgba(62,50,40,0.12)] sm:max-w-[350px] sm:p-6"
+                className="mx-auto aspect-[3/4] w-full max-w-[300px] cursor-pointer rounded-l-md rounded-r-2xl border border-[#9B72AA]/50 bg-gradient-to-br from-[#FBF8FC] via-[#EDE1F3] to-[#DECBE8] p-5 shadow-[12px_20px_45px_rgba(106,76,124,0.22),-4px_0_12px_rgba(106,76,124,0.12)] sm:max-w-[350px] sm:p-6"
               >
-                <div className="relative flex h-full w-full flex-col items-center justify-center rounded-xl border border-[#8C6239]/35 bg-[#FAF6EF]/45 px-5 text-center">
-                  <div className="pointer-events-none absolute inset-2 rounded-lg border border-[#C89B54]/30" />
+                <div className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden rounded-xl border border-[#6A4C7C]/30 bg-white/55 px-5 text-center backdrop-blur-sm">
+                  <div className="pointer-events-none absolute inset-2 rounded-lg border border-[#9B72AA]/30" />
+                  <Flower2 className="pointer-events-none absolute -right-2 -top-2 h-14 w-14 rotate-12 text-[#9B72AA]/20" />
+                  <Flower2 className="pointer-events-none absolute -bottom-2 -left-2 h-14 w-14 -rotate-12 text-[#6A4C7C]/15" />
 
-                  <span className="text-xs tracking-[0.25em] text-[#8C6239]">
-                    ❦
-                  </span>
-                  <p className="mt-3 text-[9.5px] font-semibold uppercase tracking-[0.28em] text-[#8C6239]">
+                  <Flower2 className="h-4 w-4 text-[#9B72AA]" />
+                  <p className="mt-3 text-[9.5px] font-semibold uppercase tracking-[0.28em] text-[#6A4C7C]">
                     Pre-Wedding Album
                   </p>
 
-                  <div className="font-display my-5 text-4xl font-light tracking-[0.16em] text-[#3E3228] sm:text-5xl">
+                  <div className="font-display my-5 text-4xl font-light tracking-[0.16em] text-[#3A2B42] sm:text-5xl">
                     S{" "}
-                    <span className="text-2xl italic text-[#C89B54]">&amp;</span>{" "}
+                    <span className="text-2xl italic text-[#9B72AA]">&amp;</span>{" "}
                     A
                   </div>
 
-                  <p className="font-display text-lg font-medium tracking-wide text-[#3E3228] sm:text-xl">
+                  <p className="font-display text-lg font-medium tracking-wide text-[#3A2B42] sm:text-xl">
                     {lang === "mm"
                       ? "ရှင်းသန့် နှင့် အေးမြတ်"
                       : "Shin Thant & Aye Myat"}
                   </p>
-                  <p className="mt-1.5 text-[11px] tracking-[0.22em] text-[#8C6239]">
+                  <p className="mt-2 text-[11px] tracking-[0.22em] text-[#6A4C7C]">
                     07 . 12 . 2026
                   </p>
 
-                  <span className="mt-8 inline-flex items-center gap-1.5 rounded-full border border-[#8C6239]/45 bg-[#8C6239] px-5 py-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#FAF6EF] shadow-sm transition hover:bg-[#3E3228]">
+                  <span className="mt-8 inline-flex items-center gap-1.5 rounded-full border border-[#6A4C7C]/40 bg-[#6A4C7C] px-5 py-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#FBF8FC] shadow-sm transition hover:bg-[#3A2B42]">
                     <span>{lang === "mm" ? "စာအုပ်ဖွင့်ရန်" : "Open Album"}</span>
                     <ChevronRight className="h-3.5 w-3.5" />
                   </span>
                 </div>
               </motion.div>
             ) : isBackCover ? (
-              /* ================= အနောက်ဖုံး ပိတ်ထားသည့်ပုံစံ (Back Cover) ================= */
+              /* ================= အနောက်ဖုံး ပိတ်ထားသည့်ပုံစံ (Orchid Back Cover) ================= */
               <motion.div
                 key="back-cover"
                 custom={direction}
@@ -288,26 +290,28 @@ export default function Gallery() {
                   setDirection(-1);
                   setPage(0);
                 }}
-                className="mx-auto aspect-[3/4] w-full max-w-[300px] cursor-pointer rounded-l-2xl rounded-r-md border border-[#C89B54]/60 bg-gradient-to-bl from-[#F3ECE1] via-[#E8DEC9] to-[#D9C9AE] p-5 shadow-[-12px_20px_45px_rgba(62,50,40,0.22),4px_0_12px_rgba(62,50,40,0.12)] sm:max-w-[350px] sm:p-6"
+                className="mx-auto aspect-[3/4] w-full max-w-[300px] cursor-pointer rounded-l-2xl rounded-r-md border border-[#9B72AA]/50 bg-gradient-to-bl from-[#FBF8FC] via-[#EDE1F3] to-[#DECBE8] p-5 shadow-[-12px_20px_45px_rgba(106,76,124,0.22),4px_0_12px_rgba(106,76,124,0.12)] sm:max-w-[350px] sm:p-6"
               >
-                <div className="relative flex h-full w-full flex-col items-center justify-center rounded-xl border border-[#8C6239]/35 bg-[#FAF6EF]/45 px-5 text-center">
-                  <div className="pointer-events-none absolute inset-2 rounded-lg border border-[#C89B54]/30" />
+                <div className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden rounded-xl border border-[#6A4C7C]/30 bg-white/55 px-5 text-center backdrop-blur-sm">
+                  <div className="pointer-events-none absolute inset-2 rounded-lg border border-[#9B72AA]/30" />
+                  <Flower2 className="pointer-events-none absolute -left-2 -top-2 h-14 w-14 -rotate-12 text-[#9B72AA]/20" />
+                  <Flower2 className="pointer-events-none absolute -bottom-2 -right-2 h-14 w-14 rotate-12 text-[#6A4C7C]/15" />
 
-                  <Heart className="h-5 w-5 fill-[#C89B54]/80 text-[#C89B54]" />
-                  <p className="mt-4 text-[10px] font-semibold uppercase tracking-[0.26em] text-[#8C6239]">
+                  <Flower2 className="h-5 w-5 text-[#9B72AA]" />
+                  <p className="mt-4 text-[10px] font-semibold uppercase tracking-[0.26em] text-[#6A4C7C]">
                     The End
                   </p>
-                  <h3 className="font-display mt-2 text-2xl font-medium tracking-wide text-[#3E3228] sm:text-3xl">
+                  <h3 className="font-display mt-2 text-2xl font-medium tracking-wide text-[#3A2B42] sm:text-3xl">
                     {lang === "mm" ? "ကျေးဇူးတင်ပါသည်" : "Thank You"}
                   </h3>
-                  <p className="mt-2.5 max-w-[210px] text-[11px] leading-relaxed text-[#5A493A] sm:text-xs">
+                  <p className="mt-2.5 max-w-[210px] text-[11px] leading-relaxed text-[#6E5A7A] sm:text-xs">
                     {lang === "mm"
                       ? "အမှတ်တရ စာအုပ်လေးကို ကြည့်ရှုပေးတဲ့အတွက် ကျေးဇူးအထူးတင်ရှိပါသည်။"
                       : "Thank you for being part of our love story and memories."}
                   </p>
 
-                  <span className="mt-8 inline-flex items-center gap-1.5 rounded-full border border-[#C89B54]/65 bg-[#FFFDF9] px-5 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#3E3228] shadow-sm transition hover:bg-[#F3ECE1]">
-                    <ChevronLeft className="h-3.5 w-3.5 text-[#8C6239]" />
+                  <span className="mt-8 inline-flex items-center gap-1.5 rounded-full border border-[#9B72AA]/55 bg-white px-5 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#3A2B42] shadow-sm transition hover:bg-[#F5EEF8]">
+                    <ChevronLeft className="h-3.5 w-3.5 text-[#6A4C7C]" />
                     <span>
                       {lang === "mm" ? "အစမှ ပြန်ကြည့်ရန်" : "Read Again"}
                     </span>
@@ -317,26 +321,26 @@ export default function Gallery() {
             ) : (
               /* ================= ဖွင့်ထားသည့် ၂ မျက်နှာ (Real Page-Flip Spread) ================= */
               <motion.div
-                key={`book-open`}
+                key="book-open"
                 initial={{ opacity: 0, scale: 0.98 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.98 }}
                 transition={{ duration: 0.3 }}
-                className="mx-auto max-w-3xl rounded-xl border border-[#C89B54]/45 bg-[#EAE0D0] p-1.5 shadow-[0_24px_60px_rgba(62,50,40,0.18)] sm:rounded-2xl sm:p-2.5"
+                className="mx-auto max-w-3xl rounded-xl border border-[#9B72AA]/40 bg-[#E7DCF0] p-1.5 shadow-[0_24px_60px_rgba(106,76,124,0.2)] sm:rounded-2xl sm:p-2.5"
               >
-                <div className="relative overflow-hidden rounded-lg border border-[#C89B54]/30 bg-[#FFFDF9]">
+                <div className="relative overflow-hidden rounded-lg border border-[#9B72AA]/30 bg-white">
                   {/* Center Book Spine Shadow (စာအုပ်အလယ်ခေါက်) */}
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-y-0 left-1/2 z-20 w-8 -translate-x-1/2 bg-gradient-to-r from-transparent via-[#3E3228]/16 to-transparent sm:w-12"
+                    className="pointer-events-none absolute inset-y-0 left-1/2 z-20 w-8 -translate-x-1/2 bg-gradient-to-r from-transparent via-[#3A2B42]/16 to-transparent sm:w-12"
                   />
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-y-0 left-1/2 z-20 w-[1px] -translate-x-1/2 bg-[#8C6239]/35"
+                    className="pointer-events-none absolute inset-y-0 left-1/2 z-20 w-[1px] -translate-x-1/2 bg-[#6A4C7C]/35"
                   />
 
                   <div className="grid grid-cols-2 [perspective:1400px]">
-                    {/* Left Page (အလယ်ခေါက် origin-right ကနေ လှန်ကျလာမယ်) */}
+                    {/* Left Page */}
                     <AnimatePresence mode="wait" custom={direction}>
                       {leftPhoto && currentSpread && (
                         <motion.div
@@ -359,9 +363,9 @@ export default function Gallery() {
                           onClick={() =>
                             setSelectedIndex(currentSpread.leftIndex)
                           }
-                          className="group relative flex cursor-pointer flex-col justify-between bg-gradient-to-r from-[#FAF6EF] to-[#FFFDF9] p-3 text-center sm:p-6"
+                          className="group relative flex cursor-pointer flex-col justify-between bg-gradient-to-r from-[#FBF8FC] to-white p-3 text-center sm:p-6"
                         >
-                          <div className="relative aspect-[3/4] w-full overflow-hidden rounded border border-[#C89B54]/30 bg-[#F3ECE1] p-1 shadow-sm sm:p-1.5">
+                          <div className="relative aspect-[3/4] w-full overflow-hidden rounded-md border border-[#9B72AA]/30 bg-[#F5EEF8] p-1 shadow-sm sm:p-1.5">
                             <img
                               src={leftPhoto.src}
                               alt={
@@ -370,25 +374,25 @@ export default function Gallery() {
                                   : leftPhoto.titleEn
                               }
                               draggable={false}
-                              className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                              className="h-full w-full rounded-sm object-cover transition-transform duration-700 group-hover:scale-105"
                             />
-                            <div className="pointer-events-none absolute bottom-2 right-2 flex h-6 w-6 items-center justify-center rounded-full bg-[#3E3228]/65 text-[#FAF6EF] opacity-0 transition group-hover:opacity-100 sm:h-7 sm:w-7">
+                            <div className="pointer-events-none absolute bottom-2 right-2 flex h-6 w-6 items-center justify-center rounded-full bg-[#3A2B42]/70 text-[#FBF8FC] opacity-0 transition group-hover:opacity-100 sm:h-7 sm:w-7">
                               <ZoomIn className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
                             </div>
                           </div>
 
                           <div className="mt-2.5 sm:mt-4">
-                            <h3 className="font-display text-[11px] font-semibold tracking-wide text-[#3E3228] sm:text-base">
+                            <h3 className="font-display text-[11px] font-semibold tracking-wide text-[#3A2B42] sm:text-base">
                               {lang === "mm"
                                 ? leftPhoto.titleMm
                                 : leftPhoto.titleEn}
                             </h3>
-                            <p className="mt-0.5 line-clamp-2 text-[9px] leading-relaxed text-[#5A493A] sm:text-xs">
+                            <p className="mt-0.5 line-clamp-2 text-[9px] leading-relaxed text-[#6E5A7A] sm:text-xs">
                               {lang === "mm"
                                 ? leftPhoto.captionMm
                                 : leftPhoto.captionEn}
                             </p>
-                            <p className="mt-1.5 text-[9px] font-medium tracking-[0.22em] text-[#8C6239]/75 sm:mt-2 sm:text-[10px]">
+                            <p className="mt-1.5 text-[9px] font-medium tracking-[0.22em] text-[#6A4C7C]/75 sm:mt-2 sm:text-[10px]">
                               {String(currentSpread.leftIndex + 1).padStart(
                                 2,
                                 "0"
@@ -399,7 +403,7 @@ export default function Gallery() {
                       )}
                     </AnimatePresence>
 
-                    {/* Right Page (အလယ်ခေါက် origin-left ကနေ ဘယ်ဘက်သို့ လှန်တက်သွားမယ်) */}
+                    {/* Right Page */}
                     <AnimatePresence mode="wait" custom={direction}>
                       {rightPhoto && currentSpread && (
                         <motion.div
@@ -422,9 +426,9 @@ export default function Gallery() {
                           onClick={() =>
                             setSelectedIndex(currentSpread.rightIndex)
                           }
-                          className="group relative flex cursor-pointer flex-col justify-between bg-gradient-to-l from-[#FAF6EF] to-[#FFFDF9] p-3 text-center sm:p-6"
+                          className="group relative flex cursor-pointer flex-col justify-between bg-gradient-to-l from-[#FBF8FC] to-white p-3 text-center sm:p-6"
                         >
-                          <div className="relative aspect-[3/4] w-full overflow-hidden rounded border border-[#C89B54]/30 bg-[#F3ECE1] p-1 shadow-sm sm:p-1.5">
+                          <div className="relative aspect-[3/4] w-full overflow-hidden rounded-md border border-[#9B72AA]/30 bg-[#F5EEF8] p-1 shadow-sm sm:p-1.5">
                             <img
                               src={rightPhoto.src}
                               alt={
@@ -433,25 +437,25 @@ export default function Gallery() {
                                   : rightPhoto.titleEn
                               }
                               draggable={false}
-                              className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                              className="h-full w-full rounded-sm object-cover transition-transform duration-700 group-hover:scale-105"
                             />
-                            <div className="pointer-events-none absolute bottom-2 right-2 flex h-6 w-6 items-center justify-center rounded-full bg-[#3E3228]/65 text-[#FAF6EF] opacity-0 transition group-hover:opacity-100 sm:h-7 sm:w-7">
+                            <div className="pointer-events-none absolute bottom-2 right-2 flex h-6 w-6 items-center justify-center rounded-full bg-[#3A2B42]/70 text-[#FBF8FC] opacity-0 transition group-hover:opacity-100 sm:h-7 sm:w-7">
                               <ZoomIn className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
                             </div>
                           </div>
 
                           <div className="mt-2.5 sm:mt-4">
-                            <h3 className="font-display text-[11px] font-semibold tracking-wide text-[#3E3228] sm:text-base">
+                            <h3 className="font-display text-[11px] font-semibold tracking-wide text-[#3A2B42] sm:text-base">
                               {lang === "mm"
                                 ? rightPhoto.titleMm
                                 : rightPhoto.titleEn}
                             </h3>
-                            <p className="mt-0.5 line-clamp-2 text-[9px] leading-relaxed text-[#5A493A] sm:text-xs">
+                            <p className="mt-0.5 line-clamp-2 text-[9px] leading-relaxed text-[#6E5A7A] sm:text-xs">
                               {lang === "mm"
                                 ? rightPhoto.captionMm
                                 : rightPhoto.captionEn}
                             </p>
-                            <p className="mt-1.5 text-[9px] font-medium tracking-[0.22em] text-[#8C6239]/75 sm:mt-2 sm:text-[10px]">
+                            <p className="mt-1.5 text-[9px] font-medium tracking-[0.22em] text-[#6A4C7C]/75 sm:mt-2 sm:text-[10px]">
                               {String(currentSpread.rightIndex + 1).padStart(
                                 2,
                                 "0"
@@ -474,13 +478,13 @@ export default function Gallery() {
               onClick={goPrev}
               disabled={isFrontCover}
               aria-label="Previous page"
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#C89B54]/60 bg-[#FFFDF9] px-4 py-2 text-[11px] font-medium text-[#3E3228] shadow-sm transition hover:border-[#8C6239] hover:bg-[#F3ECE1] active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#9B72AA]/55 bg-white px-4 py-2 text-[11px] font-medium text-[#3A2B42] shadow-sm transition hover:border-[#6A4C7C] hover:bg-[#F5EEF8] active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
             >
-              <ChevronLeft className="h-4 w-4 text-[#8C6239]" />
+              <ChevronLeft className="h-4 w-4 text-[#6A4C7C]" />
               <span>{lang === "mm" ? "ရှေ့သို့" : "Prev"}</span>
             </button>
 
-            <span className="text-xs font-medium tracking-[0.18em] text-[#8C6239]">
+            <span className="text-xs font-medium tracking-[0.18em] text-[#6A4C7C]">
               {isFrontCover
                 ? lang === "mm"
                   ? "အရှေ့ဖုံး"
@@ -497,37 +501,37 @@ export default function Gallery() {
               onClick={goNext}
               disabled={isBackCover}
               aria-label="Next page"
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#C89B54]/60 bg-[#FFFDF9] px-4 py-2 text-[11px] font-medium text-[#3E3228] shadow-sm transition hover:border-[#8C6239] hover:bg-[#F3ECE1] active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#9B72AA]/55 bg-white px-4 py-2 text-[11px] font-medium text-[#3A2B42] shadow-sm transition hover:border-[#6A4C7C] hover:bg-[#F5EEF8] active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
             >
               <span>{lang === "mm" ? "နောက်သို့" : "Next"}</span>
-              <ChevronRight className="h-4 w-4 text-[#8C6239]" />
+              <ChevronRight className="h-4 w-4 text-[#6A4C7C]" />
             </button>
           </div>
         </div>
       </div>
 
-      {/* Fullscreen Honey Natural Lightbox */}
+      {/* Fullscreen Orchid Lightbox */}
       <AnimatePresence>
         {selectedIndex !== null && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#2A2018]/92 p-4 backdrop-blur-md"
+            className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#23182A]/92 p-4 backdrop-blur-md"
             onClick={closeLightbox}
           >
             <div
-              className="absolute inset-x-0 top-0 flex items-center justify-between px-5 py-4 text-[#FAF6EF]"
+              className="absolute inset-x-0 top-0 flex items-center justify-between px-5 py-4 text-[#FBF8FC]"
               onClick={(e) => e.stopPropagation()}
             >
-              <span className="rounded-full border border-[#C89B54]/45 bg-[#3E3228]/80 px-3.5 py-1 text-xs font-medium tracking-widest text-[#FAF6EF]">
+              <span className="rounded-full border border-[#9B72AA]/45 bg-[#3A2B42]/80 px-3.5 py-1 text-xs font-medium tracking-widest text-[#FBF8FC]">
                 {selectedIndex + 1} / {photos.length}
               </span>
               <button
                 type="button"
                 onClick={closeLightbox}
                 aria-label="Close gallery"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#C89B54]/45 bg-[#3E3228]/80 text-[#FAF6EF] transition hover:border-[#FAF6EF] hover:bg-[#8C6239]"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#9B72AA]/45 bg-[#3A2B42]/80 text-[#FBF8FC] transition hover:border-[#FBF8FC] hover:bg-[#6A4C7C]"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -541,7 +545,7 @@ export default function Gallery() {
                 type="button"
                 onClick={showPrevPhoto}
                 aria-label="Previous photo"
-                className="absolute left-2 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-[#C89B54]/50 bg-[#3E3228]/80 text-[#FAF6EF] backdrop-blur-sm transition hover:border-[#FAF6EF] hover:bg-[#8C6239] sm:-left-14"
+                className="absolute left-2 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-[#9B72AA]/50 bg-[#3A2B42]/80 text-[#FBF8FC] backdrop-blur-sm transition hover:border-[#FBF8FC] hover:bg-[#6A4C7C] sm:-left-14"
               >
                 <ChevronLeft className="h-6 w-6" />
               </button>
@@ -559,14 +563,14 @@ export default function Gallery() {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.96 }}
                   transition={{ duration: 0.3 }}
-                  className="max-h-[70vh] w-auto rounded-xl border border-[#C89B54]/45 object-contain shadow-[0_24px_60px_rgba(0,0,0,0.65)]"
+                  className="max-h-[70vh] w-auto rounded-xl border border-[#9B72AA]/45 object-contain shadow-[0_24px_60px_rgba(0,0,0,0.65)]"
                 />
-                <p className="font-display mt-4 text-lg tracking-wide text-[#FAF6EF]">
+                <p className="font-display mt-4 text-lg tracking-wide text-[#FBF8FC]">
                   {lang === "mm"
                     ? photos[selectedIndex].titleMm
                     : photos[selectedIndex].titleEn}
                 </p>
-                <p className="mt-0.5 text-xs text-[#E5D5BA]">
+                <p className="mt-0.5 text-xs text-[#DFCBEB]">
                   {lang === "mm"
                     ? photos[selectedIndex].captionMm
                     : photos[selectedIndex].captionEn}
@@ -577,7 +581,7 @@ export default function Gallery() {
                 type="button"
                 onClick={showNextPhoto}
                 aria-label="Next photo"
-                className="absolute right-2 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-[#C89B54]/50 bg-[#3E3228]/80 text-[#FAF6EF] backdrop-blur-sm transition hover:border-[#FAF6EF] hover:bg-[#8C6239] sm:-right-14"
+                className="absolute right-2 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-[#9B72AA]/50 bg-[#3A2B42]/80 text-[#FBF8FC] backdrop-blur-sm transition hover:border-[#FBF8FC] hover:bg-[#6A4C7C] sm:-right-14"
               >
                 <ChevronRight className="h-6 w-6" />
               </button>
